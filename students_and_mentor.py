@@ -153,7 +153,10 @@ def average_lecturer_grade(lecturers, course):
     return sum(grades) / len(grades)
 
 
-# Задание №4 — создаём по два экземпляра каждого класса.
+# ------------------------------------------------------------
+# Задание № 4. Полевые испытания
+# Создаём по два экземпляра каждого класса.
+# ------------------------------------------------------------
 
 student_1 = Student("Ольга", "Алёхина", "Ж")
 student_2 = Student("Иван", "Иванов", "М")
@@ -179,7 +182,9 @@ reviewer_1.courses_attached += ["Python", "Git"]
 reviewer_2.courses_attached += ["Python", "Git"]
 
 
-# Проверяем выставление оценок студентам.
+# ------------------------------------------------------------
+# Проверяем успешное выставление оценок студентам.
+# ------------------------------------------------------------
 
 reviewer_1.rate_hw(student_1, "Python", 10)
 reviewer_1.rate_hw(student_1, "Python", 9)
@@ -190,7 +195,9 @@ reviewer_2.rate_hw(student_2, "Python", 9)
 reviewer_2.rate_hw(student_2, "Python", 10)
 
 
-# Студенты оценивают лекторов.
+# ------------------------------------------------------------
+# Проверяем успешное выставление оценок лекторам.
+# ------------------------------------------------------------
 
 student_1.rate_lecture(lecturer_1, "Python", 10)
 student_2.rate_lecture(lecturer_1, "Python", 9)
@@ -199,40 +206,76 @@ student_1.rate_lecture(lecturer_2, "Python", 8)
 student_2.rate_lecture(lecturer_2, "Python", 9)
 
 
-# Проверяем __str__.
+# ------------------------------------------------------------
+# Проверяем случаи, когда выставить оценку нельзя.
+# ------------------------------------------------------------
 
+print("Проверка отказов:")
+
+# Отказ по роли.
+# Reviewer не является Lecturer, поэтому студент
+# не может поставить ему оценку за лекцию.
+role_error = student_1.rate_lecture(
+    reviewer_1,
+    "Python",
+    10
+)
+print("Отказ по роли:", role_error)
+
+# Отказ по курсу.
+# Студент изучает Git, но lecturer_1 закреплён
+# только за курсом Python.
+course_error = student_1.rate_lecture(
+    lecturer_1,
+    "Git",
+    10
+)
+print("Отказ по курсу:", course_error)
+
+
+# ------------------------------------------------------------
+# Проверяем __str__.
+# ------------------------------------------------------------
+
+print("\nИнформация о студентах:")
 print(student_1)
 print()
-
 print(student_2)
-print()
 
+print("\nИнформация о лекторах:")
 print(lecturer_1)
 print()
-
 print(lecturer_2)
-print()
 
+print("\nИнформация о проверяющих:")
 print(reviewer_1)
 print()
-
 print(reviewer_2)
 
 
-# Проверяем сравнение.
+# ------------------------------------------------------------
+# Проверяем сравнение студентов.
+# ------------------------------------------------------------
 
 print("\nСравнение студентов:")
-print(student_1 > student_2)
-print(student_1 < student_2)
-print(student_1 == student_2)
+print("student_1 > student_2:", student_1 > student_2)
+print("student_1 < student_2:", student_1 < student_2)
+print("student_1 == student_2:", student_1 == student_2)
+
+
+# ------------------------------------------------------------
+# Проверяем сравнение лекторов.
+# ------------------------------------------------------------
 
 print("\nСравнение лекторов:")
-print(lecturer_1 > lecturer_2)
-print(lecturer_1 < lecturer_2)
-print(lecturer_1 == lecturer_2)
+print("lecturer_1 > lecturer_2:", lecturer_1 > lecturer_2)
+print("lecturer_1 < lecturer_2:", lecturer_1 < lecturer_2)
+print("lecturer_1 == lecturer_2:", lecturer_1 == lecturer_2)
 
 
-# Проверяем функции подсчёта средней оценки.
+# ------------------------------------------------------------
+# Проверяем функции подсчёта средних оценок.
+# ------------------------------------------------------------
 
 students = [student_1, student_2]
 lecturers = [lecturer_1, lecturer_2]
